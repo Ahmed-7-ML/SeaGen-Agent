@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ title }}</title>
+
+    <style>
+        /* =========================
+           Global Configuration
+        ========================= */
+
+        @page {
+            size: A4;
+            margin: 2cm 1.8cm 2cm 1.8cm;
+
+            @bottom-center {
+                content: "Page " counter(page) " of " counter(pages);
+                font-size: 9px;
+                color: #64748b;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #1e293b;
+            font-size: 11pt;
+            line-height: 1.7;
+            background: #ffffff;
+        }
+
+        /* =========================
+           Report Header
+        ========================= */
+
+        .report-header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .report-label {
+            color: #2563eb;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .report-title {
+            font-size: 27px;
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.3;
+            margin: 12px 0;
+        }
+
+        .report-date {
+            font-size: 10px;
+            color: #64748b;
+        }
+
+        /* =========================
+           Markdown Headings
+        ========================= */
+
+        h1 {
+            font-size: 23px;
+            color: #0f172a;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: #1d4ed8;
+            margin-top: 26px;
+            margin-bottom: 12px;
+        }
+
+        h3 {
+            font-size: 15px;
+            color: #334155;
+            margin-top: 20px;
+        }
+
+        h4 {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        /* =========================
+           Paragraphs and Lists
+        ========================= */
+
+        p {
+            margin: 10px 0;
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            margin: 12px 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        strong {
+            color: #0f172a;
+        }
+
+        /* =========================
+           Tables
+        ========================= */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10px;
+            page-break-inside: auto;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        th {
+            background-color: #1e40af;
+            color: white;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px;
+            border: 1px solid #dbeafe;
+        }
+
+        td {
+            padding: 9px;
+            border: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        /* =========================
+           Code Blocks
+        ========================= */
+
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 9px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            overflow-wrap: break-word;
+            page-break-inside: avoid;
+        }
+
+        code {
+            font-family: "Courier New", monospace;
+            font-size: 0.9em;
+            overflow-wrap: break-word;
+        }
+
+        p code, li code {
+            background-color: #f1f5f9;
+            color: #be123c;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* =========================
+           Blockquotes
+        ========================= */
+
+        blockquote {
+            border-left: 4px solid #3b82f6;
+            background-color: #eff6ff;
+            padding: 12px 18px;
+            margin: 18px 0;
+            color: #334155;
+        }
+
+        /* =========================
+           Links
+        ========================= */
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            overflow-wrap: break-word;
+        }
+
+        /* =========================
+           Horizontal Rules
+        ========================= */
+
+        hr {
+            border: none;
+            border-top: 1px solid #cbd5e1;
+            margin: 25px 0;
+        }
+
+        /* =========================
+           Report Content
+        ========================= */
+
+        .report-content {
+            width: 100%;
+        }
+
+        .report-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* =========================
+           Footer
+        ========================= */
+
+        .report-footer {
+            margin-top: 40px;
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            color: #94a3b8;
+            font-size: 9px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header class="report-header">
+
+        <div class="report-label">
+            AI Research Report
+        </div>
+
+        <h1 class="report-title">
+            {{ title }}
+        </h1>
+
+        <div class="report-date">
+            Generated on: {{ generated_at }}
+        </div>
+
+    </header>
+
+    <main class="report-content">
+
+        {{ content | safe }}
+
+    </main>
+
+    <footer class="report-footer">
+        Generated by Web Research & Reporting Agent
+    </footer>
+
+</body>
+</html>
