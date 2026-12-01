@@ -154,7 +154,7 @@ demo.launch(share=True)
 
 ```text
 .
-├── workspace.ipynb      # main notebook and Gradio execution script
+├── Autonomous_Research_Agent.ipynb      # main notebook and Gradio execution script
 ├── templates/
 │   └── reports.html     # Jinja2 template with base HTML and print CSS
 ├── reports/             # output folder for compiled HTML and PDF reports
